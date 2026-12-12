@@ -3,14 +3,14 @@ import java.util.Scanner;
 public class Battleship {
 
     // Game settings
-    static int BOARD_SIZE = 10;
-    static int TOTAL_SHIPS = 3;
+    static int boardSize = 10;
+    static int totalShips = 3;
 
-    static char WATER = '~';
-    static char SHIP = 'S';
-    static char HIT = 'X';
-    static char MISS = 'o';
-    static char SUNK = '#';   // a cell of a ship that was destroyed completely ("crossed-out" X)
+    static char water = '~';
+    static char ship = 'S';
+    static char hit = 'X';
+    static char miss = 'o';
+    static char sunk = '#';   // a cell of a ship that was destroyed completely ("crossed-out" X)
 
     // Choices made at the start of the game
     static int gameMode;        // 1 = Player vs Computer, 2 = Player 1 vs Player 2
@@ -39,19 +39,19 @@ public class Battleship {
         enterPlayerNames(scanner);
         int mode = gameMode;
 
-        char[][] board1 = new char[BOARD_SIZE][BOARD_SIZE];
-        char[][] board2 = new char[BOARD_SIZE][BOARD_SIZE];
+        char[][] board1 = new char[boardSize][boardSize];
+        char[][] board2 = new char[boardSize][boardSize];
         initBoard(board1);
         initBoard(board2);
 
         // ids: 0 = no ship, 1..3 = number of the ship standing on that cell
-        int[][] ids1 = new int[BOARD_SIZE][BOARD_SIZE];
-        int[][] ids2 = new int[BOARD_SIZE][BOARD_SIZE];
+        int[][] ids1 = new int[boardSize][boardSize];
+        int[][] ids2 = new int[boardSize][boardSize];
 
         // cells1[i] = how many cells of ship i+1 are still not hit
-        int[] cells1 = new int[TOTAL_SHIPS];
-        int[] cells2 = new int[TOTAL_SHIPS];
-        for (int i = 0; i < TOTAL_SHIPS; i++) {
+        int[] cells1 = new int[totalShips];
+        int[] cells2 = new int[totalShips];
+        for (int i = 0; i < totalShips; i++) {
             cells1[i] = shipSizes[i];
             cells2[i] = shipSizes[i];
         }
@@ -63,7 +63,7 @@ public class Battleship {
         if (mode == 1) {
             placeShipsManually(scanner, board1, ids1, player1Name);
             placeShipsRandomly(board2, ids2);
-            System.out.println("\nComputer has placed its " + TOTAL_SHIPS + " ships. Let the battle begin!");
+            System.out.println("\nComputer has placed its " + totalShips + " ships. Let the battle begin!");
         } else {
             placeShipsManually(scanner, board1, ids1, player1Name);
             pauseAndClearScreen(scanner, player2Name);
@@ -72,8 +72,8 @@ public class Battleship {
             pauseAndClearScreen(scanner, player1Name);
         }
 
-        int shipsLeft1 = TOTAL_SHIPS;
-        int shipsLeft2 = TOTAL_SHIPS;
+        int shipsLeft1 = totalShips;
+        int shipsLeft2 = totalShips;
         int shots1 = 0;
         int shots2 = 0;
         int turn = 1;
@@ -292,9 +292,9 @@ public class Battleship {
 
     // Fills a 10x10 board with water symbols
     public static void initBoard(char[][] board) {
-        for (int r = 0; r < BOARD_SIZE; r++) {
-            for (int c = 0; c < BOARD_SIZE; c++) {
-                board[r][c] = WATER;
+        for (int r = 0; r < boardSize; r++) {
+            for (int c = 0; c < boardSize; c++) {
+                board[r][c] = water;
             }
         }
     }
@@ -367,17 +367,17 @@ public class Battleship {
         int endRow = row + (size - 1) * dRow;
         int endCol = col + (size - 1) * dCol;
 
-        if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
+        if (row < 0 || row >= boardSize || col < 0 || col >= boardSize) {
             placementOk = false;
             placementError = "Coordinates must be between 0 and 9.";
-        } else if (endRow < 0 || endRow >= BOARD_SIZE || endCol < 0 || endCol >= BOARD_SIZE) {
+        } else if (endRow < 0 || endRow >= boardSize || endCol < 0 || endCol >= boardSize) {
             placementOk = false;
             placementError = "The ship does not fit on the board in that direction.";
         } else {
             for (int i = 0; i < size; i++) {
                 int r = row + i * dRow;
                 int c = col + i * dCol;
-                if (board[r][c] == SHIP) {
+                if (board[r][c] == ship) {
                     placementOk = false;
                     placementError = "There is already a ship at (" + r + ", " + c + ").";
                 }
@@ -391,7 +391,7 @@ public class Battleship {
         for (int i = 0; i < size; i++) {
             int r = row + i * dRow;
             int c = col + i * dCol;
-            board[r][c] = SHIP;
+            board[r][c] = ship;
             ids[r][c] = shipNumber;
         }
     }
@@ -401,11 +401,11 @@ public class Battleship {
         System.out.println("\n--- " + playerName.toUpperCase() + ": PLACE YOUR SHIPS ---");
 
         int shipNum = 1;
-        while (shipNum <= TOTAL_SHIPS) {
+        while (shipNum <= totalShips) {
             int size = shipSizes[shipNum - 1];
 
             printSingleBoard(board);
-            System.out.println("Placing ship " + shipNum + " of " + TOTAL_SHIPS + " (size " + size + "):");
+            System.out.println("Placing ship " + shipNum + " of " + totalShips + " (size " + size + "):");
 
             if (size > 1) {
                 System.out.println("  Enter the first cell, then choose the orientation and the side the ship goes to.");
@@ -440,10 +440,10 @@ public class Battleship {
     // Random placement of the ships for the computer
     public static void placeShipsRandomly(char[][] board, int[][] ids) {
         int shipNum = 1;
-        while (shipNum <= TOTAL_SHIPS) {
+        while (shipNum <= totalShips) {
             int size = shipSizes[shipNum - 1];
-            int row = (int) (Math.random() * BOARD_SIZE);
-            int col = (int) (Math.random() * BOARD_SIZE);
+            int row = (int) (Math.random() * boardSize);
+            int col = (int) (Math.random() * boardSize);
 
             // random direction: left, right, up or down
             int sign = 1;
@@ -478,10 +478,10 @@ public class Battleship {
             readInt(scanner);
             int col = inputNumber;
 
-            if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) {
+            if (row < 0 || row >= boardSize || col < 0 || col >= boardSize) {
                 System.out.println("  Error: Coordinates must be between 0 and 9.");
-            } else if (targetBoard[row][col] == HIT || targetBoard[row][col] == MISS
-                    || targetBoard[row][col] == SUNK) {
+            } else if (targetBoard[row][col] == hit || targetBoard[row][col] == miss
+                    || targetBoard[row][col] == sunk) {
                 System.out.println("  Error: Cell (" + row + ", " + col + ") was already shot! Try again.");
             } else {
                 shotRow = row;
@@ -497,10 +497,10 @@ public class Battleship {
         int col;
 
         do {
-            row = (int) (Math.random() * BOARD_SIZE);
-            col = (int) (Math.random() * BOARD_SIZE);
-        } while (playerBoard[row][col] == HIT || playerBoard[row][col] == MISS
-                || playerBoard[row][col] == SUNK);
+            row = (int) (Math.random() * boardSize);
+            col = (int) (Math.random() * boardSize);
+        } while (playerBoard[row][col] == hit || playerBoard[row][col] == miss
+                || playerBoard[row][col] == sunk);
 
         shotRow = row;
         shotCol = col;
@@ -513,8 +513,8 @@ public class Battleship {
         shotWasHit = false;
         shotSankShip = false;
 
-        if (targetBoard[row][col] == SHIP) {
-            targetBoard[row][col] = HIT;
+        if (targetBoard[row][col] == ship) {
+            targetBoard[row][col] = hit;
             shotWasHit = true;
 
             int shipNumber = ids[row][col];
@@ -524,16 +524,16 @@ public class Battleship {
                 shotSankShip = true;
 
                 // Cross out every cell that belongs to this ship
-                for (int r = 0; r < BOARD_SIZE; r++) {
-                    for (int c = 0; c < BOARD_SIZE; c++) {
+                for (int r = 0; r < boardSize; r++) {
+                    for (int c = 0; c < boardSize; c++) {
                         if (ids[r][c] == shipNumber) {
-                            targetBoard[r][c] = SUNK;
+                            targetBoard[r][c] = sunk;
                         }
                     }
                 }
             }
         } else {
-            targetBoard[row][col] = MISS;
+            targetBoard[row][col] = miss;
         }
     }
 
@@ -567,9 +567,9 @@ public class Battleship {
         System.out.println("    Col 0 1 2 3 4 5 6 7 8 9");
         System.out.println("      +---------------------+");
 
-        for (int r = 0; r < BOARD_SIZE; r++) {
+        for (int r = 0; r < boardSize; r++) {
             System.out.print("Row " + r + " | ");
-            for (int c = 0; c < BOARD_SIZE; c++) {
+            for (int c = 0; c < boardSize; c++) {
                 System.out.print(board[r][c] + " ");
             }
             System.out.println("|");
@@ -590,20 +590,20 @@ public class Battleship {
         System.out.println("    Col 0 1 2 3 4 5 6 7 8 9  " + gap + "    Col 0 1 2 3 4 5 6 7 8 9  ");
         System.out.println("      +---------------------+" + gap + "      +---------------------+");
 
-        for (int r = 0; r < BOARD_SIZE; r++) {
+        for (int r = 0; r < boardSize; r++) {
             // Left board (current player's own board)
             System.out.print("Row " + r + " | ");
-            for (int c = 0; c < BOARD_SIZE; c++) {
+            for (int c = 0; c < boardSize; c++) {
                 System.out.print(leftBoard[r][c] + " ");
             }
             System.out.print("|" + gap);
 
             // Right board (opponent's board)
             System.out.print("Row " + r + " | ");
-            for (int c = 0; c < BOARD_SIZE; c++) {
+            for (int c = 0; c < boardSize; c++) {
                 char cell = rightBoard[r][c];
-                if (hideRightShips && cell == SHIP) {
-                    System.out.print(WATER + " ");
+                if (hideRightShips && cell == ship) {
+                    System.out.print(water + " ");
                 } else {
                     System.out.print(cell + " ");
                 }
